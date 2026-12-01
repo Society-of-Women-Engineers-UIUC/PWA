@@ -5,6 +5,7 @@ const eventsList = document.getElementById("eventsList");
 const loggedOutLinks = document.getElementsByClassName("logged-out");
 const loggedInLinks = document.getElementsByClassName("logged-in");
 
+console.log("Updatedddd");
 
 export const setupUI = (user) => {
     if (user) {
