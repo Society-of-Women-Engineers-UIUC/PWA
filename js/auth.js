@@ -101,7 +101,6 @@ if (document.getElementById('eventsList')) {
 // listen for auth status changes
 auth.onAuthStateChanged(user => {
     if (user) {
-        console.log(user);
         if (document.getElementById('directory-container')) {
             const users = collection(db, 'users');
             const quer = query(users, orderBy("committee", "desc"));
@@ -110,7 +109,7 @@ auth.onAuthStateChanged(user => {
             }))
         }
         else if (document.getElementById('points-container')) {
-            setupPoints(user);
+            setupPoints(db, user);
         } else if (document.getElementById('rsvpedList')) {
             setupProfile(user.uid);
         }
@@ -121,7 +120,7 @@ auth.onAuthStateChanged(user => {
         }
         else if (document.getElementById('points-container')) {
             console.log('In points-container if statement');
-            setupPoints(user);
+            setupPoints(db, user);
         }
 
         uid = null;
@@ -152,7 +151,24 @@ if (signup != null) {
                 chair: chr,
                 name: na,
                 attending: {},
-                favorites: {}
+                favorites: {},
+                points: {
+                    comm_serv: 0,
+                    diversity: 0,
+                    evp: 0,
+                    fundraising: 0,
+                    gradswe: 0,
+                    info_mark: 0,
+                    ivp: 0,
+                    mes: 0,
+                    nom_com: 0,
+                    outreach: 0,
+                    pl: 0,
+                    pres: 0,
+                    recruitment: 0,
+                    teamtech: 0,
+                    total: 0
+                }
             })
             .then(doc => {
                 window.location.href = "index.html";
