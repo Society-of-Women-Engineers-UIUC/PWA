@@ -139,6 +139,8 @@ if (signup != null) {
     const commit = document.getElementById("committee").value;
     const na = document.getElementById("name").value;
     const chr = document.getElementById("chair").value;
+    const net = em.split('@')[0];
+    console.log(net);
 
     createUserWithEmailAndPassword(auth, em, password)
         .then((userCredential) => {
@@ -147,6 +149,7 @@ if (signup != null) {
 
             setDoc(doc(db, 'users', user.uid), {
                 email: em,
+                netid: net,
                 committee: commit,
                 chair: chr,
                 name: na,
